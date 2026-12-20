@@ -33,7 +33,7 @@
 ใช้ลิงก์ด้านล่างเพื่อติดตั้งเวอร์ชันล่าสุด เมื่อมีเวอร์ชันใหม่ ให้วางลิงก์เดิมในหน้า **Extensions** อีกครั้งเพื่ออัปเกรด
 
 ```text
-https://github.com/mosmo1212312121/freelens-bookmarks/releases/latest/download/freelens-bookmarks.tgz
+https://github.com/mosmo1212312121/free-lens-bookmarks/releases/latest/download/freelens-bookmarks.tgz
 ```
 
 FreeLens จะดาวน์โหลดไฟล์ `.tgz.sha256` ที่คู่กันมาตรวจอัตโนมัติ หากเป็น repo ส่วนตัวหรือต้องการติดตั้งแบบออฟไลน์ ให้ดาวน์โหลดทั้งสองไฟล์ไว้ในโฟลเดอร์เดียวกัน แล้ววางพาธของไฟล์ `.tgz` แทน ติดตั้งได้โดยไม่ต้องลง Node.js
@@ -147,7 +147,7 @@ Build ก่อนรัน Integration Test ซึ่งจะเขียน�
 
 [Workflow ของ FreeLens](.github/workflows/freelens-release.yml) ใช้ Node.js 24 Push Repository ที่มี Source Code, Lockfile และ Workflow ครบก่อนสร้าง Version Tag เปิดใช้งาน Actions และอนุญาตให้ขั้นตอนเผยแพร่เขียนไฟล์ลง Release ได้
 
-- **ตรวจก่อนเผยแพร่ (แนะนำ)** Push tag เช่น `v0.1.10` แล้วไปที่ **Actions → FreeLens release → Run workflow** ระบุชื่อ tag ที่ push ไว้ เมื่อผ่านการตรวจ ระบบจะสร้าง Release หรือเผยแพร่ Draft ที่ตรงกับ tag นั้น การบันทึก Draft อย่างเดียวจะไม่เริ่ม workflow ให้ใช้วิธีนี้หากเปิด Immutable releases
+- **ตรวจก่อนเผยแพร่ (แนะนำ)** Push tag เช่น `v0.1.10` แล้วไปที่ **Actions → FreeLens Extension Release → Run workflow** ระบุชื่อ tag ที่ push ไว้ เมื่อผ่านการตรวจ ระบบจะสร้าง Release หรือเผยแพร่ Draft ที่ตรงกับ tag นั้น การบันทึก Draft อย่างเดียวจะไม่เริ่ม workflow ให้ใช้วิธีนี้หากเปิด Immutable releases
 - **เผยแพร่จากหน้า GitHub Releases** กด **Publish release** หน้า Release ของ repo สาธารณะจะเปิดให้คนอื่นเห็นทันที ระบบจึงตรวจสอบและแนบไฟล์ใน Release เดิม ควรรอให้ workflow สำเร็จก่อนแชร์ลิงก์
 
 ระบบใช้ tag กำหนดเวอร์ชันแพ็กเกจในเครื่องที่รัน workflow เช่น `v0.1.10` จะได้ `freelens-bookmarks-local-0.1.10.tgz` และ `freelens-bookmarks.tgz` ที่มีเนื้อหาเหมือนกัน พร้อมไฟล์ `.sha256` ของแต่ละชื่อ หากต้องการระบุเวอร์ชันตายตัวให้คัดลอกลิงก์ไฟล์ที่มีเลขเวอร์ชัน หาก Audit, Build หรือ Regression Test ไม่ผ่าน ระบบจะไม่อัปโหลดไฟล์ ส่วน Desktop Test ต้องรันแยกบนเครื่องที่มี FreeLens

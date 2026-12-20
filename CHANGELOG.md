@@ -7,6 +7,10 @@ Changes to `freelens-bookmarks-local`, newest first.
 - Consolidated the repository into a single FreeLens extension with source code under `src/` and tests under `test/`.
 - Updated build, packaging and GitHub release paths to use the repository root.
 
+## 1.0.1
+
+- Renamed the GitHub Actions workflow to **FreeLens Extension Release** and updated the documentation and installation URL.
+
 ## 0.1.10
 
 - Block new or replacement URLs with recognized token, password, API key or signature parameters in both the editor and the main process.

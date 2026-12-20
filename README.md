@@ -33,7 +33,7 @@ Get back to the Pods, resources, lists, and web links you use every day. Saved P
 Use the link below to install the latest release. To upgrade, paste the same link into **Extensions** again.
 
 ```text
-https://github.com/mosmo1212312121/freelens-bookmarks/releases/latest/download/freelens-bookmarks.tgz
+https://github.com/mosmo1212312121/free-lens-bookmarks/releases/latest/download/freelens-bookmarks.tgz
 ```
 
 FreeLens fetches the matching `.tgz.sha256` automatically. For a private release or an offline install, download both files into one folder and paste the local path to the `.tgz`. No Node.js installation is needed.
@@ -145,9 +145,9 @@ Build before running the integration test. It writes screenshots into the tempor
 
 ## Publish a GitHub release
 
-The [FreeLens release workflow](.github/workflows/freelens-release.yml) uses Node.js 24. Push the repository with its source, lockfile and workflow before creating the version tag. Enable Actions and allow the publishing job to write release assets.
+The [FreeLens Extension Release workflow](.github/workflows/freelens-release.yml) uses Node.js 24. Push the repository with its source, lockfile and workflow before creating the version tag. Enable Actions and allow the publishing job to write release assets.
 
-- **Check before publishing (recommended).** Push a version tag such as `v0.1.10`. In **Actions → FreeLens release → Run workflow**, enter that exact tag. Once checks pass, the workflow creates a release or publishes the matching draft. Saving a draft alone does not trigger Actions. Use this path for immutable releases.
+- **Check before publishing (recommended).** Push a version tag such as `v0.1.10`. In **Actions → FreeLens Extension Release → Run workflow**, enter that exact tag. Once checks pass, the workflow creates a release or publishes the matching draft. Saving a draft alone does not trigger Actions. Use this path for immutable releases.
 - **Publish from GitHub Releases.** Choose **Publish release**. The release page becomes public immediately in a public repository. The workflow attaches the files to that release after checks pass. Wait for the workflow to finish before sharing the link.
 
 The tag sets the package version in the runner's checkout. For example, `v0.1.10` produces `freelens-bookmarks-local-0.1.10.tgz` and the identical `freelens-bookmarks.tgz`, each with its own `.sha256`. To pin a version, copy the versioned asset link. A failed audit, build or regression test prevents upload. Desktop tests require a separate FreeLens installation.
