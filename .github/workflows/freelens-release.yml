@@ -1,4 +1,4 @@
-name: FreeLens release
+name: FreeLens Extension Release
 run-name: FreeLens ${{ github.event.release.tag_name || inputs.tag }}
 
 on:
