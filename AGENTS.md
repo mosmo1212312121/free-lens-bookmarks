@@ -1,19 +1,36 @@
-# @k8slens/bookmarks — a Lens Desktop extension
+# Repository Guidelines
 
-> **You are developing a Lens Desktop extension.** This project is *not* a standalone Node app, a website, or a generic library — it is a plugin that runs inside the Lens Desktop application. Lens is a Kubernetes IDE built on Electron + React; the extension hooks into its dependency-injection container to add UI — sidebar items, status-bar items, preferences pages, commands, routes, and so on.
+## Project Structure & Module Organization
 
-The scaffold ships with a pre-built `dist/index.js` placeholder, so the extension loads as soon as Lens registers it. `src/index.ts` is the TypeScript source that mirrors that placeholder — edit it to replace the placeholder with your own code.
+This repository contains the FreeLens 2.x extension. `src/main.ts` handles IPC and persistence. `src/renderer.tsx` registers pages, menus and navigation. Other modules in `src/` handle the model, validation, resource catalog, store, client and React UI. Store tests in `test/`, artwork in `assets/` and historical validation reports in `docs/`. The GitHub release workflow is in `.github/workflows/freelens-release.yml`.
 
-## Extension development instructions — read this first
+## Build, Test, and Development Commands
 
-> `~/.k8slens/extensions/extension-development-instructions/README.md` is **the** definitive source on how to author a Lens extension. Lens regenerates it on every app load against the host build you're developing against. It documents the build loop, the conventions every extension follows (features, injectables, MobX, React), and enumerates every supported surface (top-bar items, status-bar items, notifications, commands, routes, preferences pages, …) with the exact tokens, factories, and code samples to use.
->
-> **If a capability isn't in that file, it isn't part of the extension surface.** Don't infer from `@k8slens/*` or `@lensapp/*` package names or internal Lens code — the instructions file is the only source of truth, and it tracks the host build precisely.
->
-> **When the user asks for something that isn't in it, say so and report it**, rather than working around the sandbox: in Claude Code, run `/lens-extension-development-missing-capability`; the README's section *When the surface lacks what the user asks for* has the command any tool runs. The Lens team reads those reports to decide what the surface gains next.
->
-> Read it before integrating, and re-read it after every Lens upgrade.
+Run all commands from the repository root with Node.js 22+.
 
-## Dependency versions follow the Lens build
+- `npm ci --ignore-scripts --legacy-peer-deps` installs locked dependencies.
+- `npm run build` checks TypeScript and generates the main and renderer bundles in `dist/`.
+- `npm test` builds and runs the Node.js regression suite.
+- `npm audit --include=dev` checks known dependency vulnerabilities.
+- `npm pack` creates the installable extension archive.
 
-Lens serves `react`, `mobx`, `@k8slens/*` and `@lensapp/*` to this extension from its own bundle, and refuses to load the extension when a range declared in `package.json` for one of them does not match the bundled version. The README above lists those versions under "Dependency versions in this Lens build". Declare `^<version>` for each host-provided package you use, and re-check after every Lens upgrade. In Claude Code, `/lens-extension-development-sync-dependencies` rewrites the ranges, reinstalls and rebuilds for you.
+For local development, build and load the absolute repository path in FreeLens Extensions using an isolated test profile.
+
+## Coding Style & Naming Conventions
+
+Use TypeScript, double quotes, and semicolons. Match indentation of surrounding code. Prefer PascalCase for components, camelCase for functions, and kebab-case filenames. Use the host-provided React, MobX and FreeLens APIs. No separate lint or formatter is configured.
+
+## Testing Guidelines
+
+Use `node:test` and strict assertions in `test/*.test.cjs`. Cover persistence, pin status, saved order, input validation and package contents. No coverage threshold is configured. Run the desktop test using the installed FreeLens executable.
+
+```sh
+FREELENS_EXECUTABLE=/Applications/Freelens.app/Contents/MacOS/Freelens \
+  npm run test:desktop
+```
+
+The desktop test skips without this variable. Run `node --test test/demo.cjs` with the same variable to test Pod Search on a mock cluster after building.
+
+## Security and Releases
+
+Preserve the extension name and storage schema across upgrades. Keep secrets out of fixtures and plaintext bookmarks. Use descriptive commit subjects. Summarize behavior changes and test results in pull requests, with screenshots for UI changes. Update `CHANGELOG.md` for releases. GitHub Actions takes the package version from the release tag and publishes checked archives with SHA-256 checksums.

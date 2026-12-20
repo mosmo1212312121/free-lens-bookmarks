@@ -1,4 +1,19 @@
-dist/
-node_modules/
-tsconfig.tsbuildinfo
+# Local builds and npm packages
+/node_modules/
+/dist/
+/release/
+*.tsbuildinfo
+/*.tgz
+/*.tgz.sha256
+npm-debug.log*
+
+# Test output
+/coverage/
+/test-results/
+/playwright-report/
+
+# Local tool settings
 .claude/settings.local.json
+
+# macOS
+.DS_Store

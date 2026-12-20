@@ -1,69 +1,31 @@
 {
-  "name": "@k8slens/bookmarks",
-  "version": "0.1.0",
-  "description": "Bookmark lists and resources of your clusters and web pages under a Bookmarks item in the Lens navigator, and pin them to the hotbar.",
-  "keywords": [
-    "lens-extension"
-  ],
-  "author": "Iku-turso",
+  "name": "freelens-bookmarks-local",
+  "version": "0.1.10",
+  "private": true,
+  "type": "module",
+  "description": "Bookmark Kubernetes resources, lists and URLs in Freelens 2.",
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Iku-turso/lens-bookmarks.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Iku-turso/lens-bookmarks/issues"
-  },
-  "homepage": "https://github.com/Iku-turso/lens-bookmarks#readme",
-  "type": "commonjs",
-  "main": "./dist/index.js",
-  "files": [
-    "dist",
-    "assets",
-    "README.md",
-    "CHANGELOG.md"
-  ],
-  "lensExtension": {
-    "icon": "assets/icon.svg",
-    "banner": "assets/banner.svg"
-  },
+  "main": "dist/main.js",
+  "renderer": "dist/renderer.js",
+  "engines": { "freelens": "^2.0.0" },
+  "files": ["dist/main.js", "dist/renderer.js", "README.md", "README.th.md", "CHANGELOG.md", "LICENSE"],
   "scripts": {
-    "build": "lens-types-check && lens-package-build --entry-point ./src/index.ts",
-    "clean": "rimraf dist/"
-  },
-  "dependencies": {
-    "@k8slens/cluster-contracts": "^2.2.0",
-    "@k8slens/command-palette-contracts": "^1.0.2",
-    "@k8slens/details-panel-contracts": "^1.1.0",
-    "@k8slens/drop-down-menu-contracts": "^2.2.2",
-    "@k8slens/drop-down-menu-items": "^1.1.3",
-    "@k8slens/electron-contracts": "^1.0.4",
-    "@k8slens/element-components": "^3.9.0",
-    "@k8slens/feature-core": "^7.5.2",
-    "@k8slens/hotbar-contracts": "^2.0.2",
-    "@k8slens/icon": "^4.0.0",
-    "@k8slens/injectable": "^26.2.1",
-    "@k8slens/input-components": "^1.0.1",
-    "@k8slens/kube-resource-menu-contracts": "^1.0.2",
-    "@k8slens/kubernetes-contracts": "^2.0.2",
-    "@k8slens/kubernetes-resources-contracts": "^1.0.0",
-    "@k8slens/modal-components": "^1.2.0",
-    "@k8slens/modal-contracts": "^1.0.2",
-    "@k8slens/navigation-contracts": "^1.0.0",
-    "@k8slens/navigator-components": "^1.0.3",
-    "@k8slens/navigator-contracts": "^2.0.2",
-    "@k8slens/notifications-contracts": "^1.0.2",
-    "@k8slens/persistable-contracts": "^1.0.2",
-    "@k8slens/stylesheet-contracts": "^1.0.0",
-    "@k8slens/use-inject": "^1.0.2",
-    "mobx": "^6.15.0",
-    "mobx-react": "^9.2.1",
-    "react": "^19.2.0"
+    "build": "tsc --noEmit && webpack --mode production",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "test:desktop": "npm run build && node --test test/desktop.test.cjs",
+    "prepack": "npm run build"
   },
   "devDependencies": {
-    "@k8slens/package-build": "^3.0.0",
-    "@k8slens/typescript": "^8.0.0",
-    "@types/react": "^19.2.0",
-    "rimraf": "^4.4.1"
+    "@freelensapp/extensions": "2.0.0",
+    "@types/react": "^19.3.0",
+    "mobx": "^7.0.6",
+    "mobx-react": "^10.0.2",
+    "playwright": "^1.56.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.9.3",
+    "webpack": "^5.102.1",
+    "webpack-cli": "^6.0.1"
   }
 }
